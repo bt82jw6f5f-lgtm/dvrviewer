@@ -1,0 +1,5 @@
+:root { color-scheme: light dark; }
+body { margin: 0; padding: 0; }
+a { color: inherit; }
+input, select, button { padding: 6px 8px; }
+button { cursor: pointer; }
