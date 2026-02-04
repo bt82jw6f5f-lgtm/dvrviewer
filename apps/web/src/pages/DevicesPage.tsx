@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Device, Stream } from '../lib/storage';
 import { buildRtspUri, clampChannelHuman, defaultDevice, loadDevices, saveDevices } from '../lib/storage';
+import { useT } from '../i18n/I18nProvider';
 
 type EditorState =
   | { mode: 'none' }
@@ -8,6 +9,7 @@ type EditorState =
   | { mode: 'edit'; id: string; draft: Device };
 
 export function DevicesPage() {
+  const t = useT();
   const [devices, setDevices] = useState<Device[]>(() => loadDevices());
   const [editor, setEditor] = useState<EditorState>({ mode: 'none' });
 
@@ -42,7 +44,7 @@ export function DevicesPage() {
   }
 
   function remove(id: string) {
-    if (!confirm('Delete this device?')) return;
+    if (!confirm(t('pages.devices.deleteConfirm'))) return;
     setDevices((prev) => prev.filter((d) => d.id !== id));
     if (editor.mode === 'edit' && editor.id === id) cancel();
   }
@@ -56,8 +58,8 @@ export function DevicesPage() {
     if (editor.mode === 'none') return;
 
     const d = editor.draft;
-    if (!d.name.trim()) return alert('name is required');
-    if (!d.dvr_host.trim()) return alert('dvr_host is required');
+    if (!d.name.trim()) return alert(t('pages.devices.validationNameRequired'));
+    if (!d.dvr_host.trim()) return alert(t('pages.devices.validationHostRequired'));
 
     const normalized: Device = {
       ...d,
@@ -82,10 +84,10 @@ export function DevicesPage() {
 
   return (
     <div>
-      <h1>Devices</h1>
+      <h1>{t('pages.devices.title')}</h1>
 
       <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
-        <button onClick={startAdd}>Add</button>
+        <button onClick={startAdd}>{t('common.add')}</button>
       </div>
 
       <ul style={{ paddingLeft: 18 }}>
@@ -93,12 +95,16 @@ export function DevicesPage() {
           <li key={d.id} style={{ marginBottom: 10 }}>
             <div style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}>
               <strong>{d.name}</strong>
-              <span style={{ opacity: 0.7 }}>{d.dvr_host}:{d.rtsp_port}</span>
+              <span style={{ opacity: 0.7 }}>
+                {d.dvr_host}:{d.rtsp_port}
+              </span>
               <span style={{ opacity: 0.7 }}>stream={d.stream}</span>
-              <span style={{ opacity: 0.7 }}>CH{d.channel_human} → idx {d.channel_human - 1}</span>
+              <span style={{ opacity: 0.7 }}>
+                {t('pages.devices.channelHint', { human: d.channel_human, index: d.channel_human - 1 })}
+              </span>
               <span style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
-                <button onClick={() => startEdit(d.id)}>Edit</button>
-                <button onClick={() => remove(d.id)}>Delete</button>
+                <button onClick={() => startEdit(d.id)}>{t('common.edit')}</button>
+                <button onClick={() => remove(d.id)}>{t('common.delete')}</button>
               </span>
             </div>
             <div style={{ opacity: 0.7, fontFamily: 'monospace', fontSize: 12, marginTop: 4 }}>
@@ -110,21 +116,23 @@ export function DevicesPage() {
 
       {draft && (
         <div style={{ marginTop: 16, padding: 12, border: '1px solid #ddd', borderRadius: 8 }}>
-          <h2 style={{ marginTop: 0 }}>{editor.mode === 'new' ? 'Add device' : 'Edit device'}</h2>
+          <h2 style={{ marginTop: 0 }}>
+            {editor.mode === 'new' ? t('pages.devices.addTitle') : t('pages.devices.editTitle')}
+          </h2>
 
           <div style={{ display: 'grid', gap: 10, maxWidth: 640 }}>
             <label>
-              name
+              {t('pages.devices.name')}
               <input value={draft.name} onChange={(e) => updateDraft({ name: e.target.value })} />
             </label>
 
             <label>
-              dvr_host（IP 或 DDNS）
+              {t('pages.devices.dvrHost')}
               <input value={draft.dvr_host} onChange={(e) => updateDraft({ dvr_host: e.target.value })} />
             </label>
 
             <label>
-              rtsp_port（預設 554）
+              {t('pages.devices.rtspPort')}
               <input
                 value={String(draft.rtsp_port)}
                 onChange={(e) => updateDraft({ rtsp_port: Number(e.target.value) || 554 })}
@@ -132,12 +140,12 @@ export function DevicesPage() {
             </label>
 
             <label>
-              account
+              {t('pages.devices.account')}
               <input value={draft.account} onChange={(e) => updateDraft({ account: e.target.value })} />
             </label>
 
             <label>
-              password
+              {t('pages.devices.password')}
               <input
                 type="password"
                 value={draft.password}
@@ -146,18 +154,15 @@ export function DevicesPage() {
             </label>
 
             <label>
-              stream
-              <select
-                value={draft.stream}
-                onChange={(e) => updateDraft({ stream: e.target.value as Stream })}
-              >
+              {t('pages.devices.stream')}
+              <select value={draft.stream} onChange={(e) => updateDraft({ stream: e.target.value as Stream })}>
                 <option value="sub">sub</option>
                 <option value="main">main</option>
               </select>
             </label>
 
             <label>
-              channel（人類習慣 CH1~CH16）
+              {t('pages.devices.channel')}
               <select
                 value={draft.channel_human}
                 onChange={(e) => updateDraft({ channel_human: clampChannelHuman(Number(e.target.value)) })}
@@ -171,12 +176,12 @@ export function DevicesPage() {
             </label>
 
             <div style={{ opacity: 0.7, fontFamily: 'monospace', fontSize: 12 }}>
-              Preview: {buildRtspUri(draft)}
+              {t('common.preview')}: {buildRtspUri(draft)}
             </div>
 
             <div style={{ display: 'flex', gap: 8 }}>
-              <button onClick={save}>Save</button>
-              <button onClick={cancel}>Cancel</button>
+              <button onClick={save}>{t('common.save')}</button>
+              <button onClick={cancel}>{t('common.cancel')}</button>
             </div>
           </div>
         </div>

@@ -73,3 +73,9 @@ docker run --rm -it --name mediamtx --network host \
 4) 把收到的 track 掛到 `<video>` 元件
 
 （實際端點與流程請以 MediaMTX 官方文件為準；下一階段再實作。）
+
+
+## i18n rule
+
+- UI text must not be hardcoded (no English/Chinese literals in components).
+- Use t(key) with en-US dictionary under `src/i18n/en-US.ts`.

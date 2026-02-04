@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { buildRtspUri, loadDevices } from '../lib/storage';
+import { useT } from '../i18n/I18nProvider';
 
 type PlayerStatus = 'Idle' | 'Playing';
 
 const MEDIAMTX_CAM1_URL = 'http://127.0.0.1:8889/cam1';
 
 export function LivePage() {
+  const t = useT();
   const devices = useMemo(() => loadDevices(), []);
   const [deviceId, setDeviceId] = useState<string>(devices[0]?.id ?? '');
 
@@ -16,7 +18,6 @@ export function LivePage() {
   const rtsp = selected ? buildRtspUri(selected) : '';
 
   function play() {
-    // Stage 2：先用嵌入 MediaMTX 的播放頁達成「有畫面」
     setIframeSrc(MEDIAMTX_CAM1_URL);
     setStatus('Playing');
     console.log(`PLAY ${rtsp}`);
@@ -30,15 +31,15 @@ export function LivePage() {
 
   return (
     <div>
-      <h1>Live</h1>
+      <h1>{t('pages.live.title')}</h1>
 
       <div style={{ display: 'grid', gap: 10, maxWidth: 860 }}>
         <div>
-          Status: <strong>{status}</strong>
+          {t('common.status')}: <strong>{status === 'Idle' ? t('common.idle') : t('common.playing')}</strong>
         </div>
 
         <label>
-          Device
+          {t('common.device')}
           <select value={deviceId} onChange={(e) => setDeviceId(e.target.value)}>
             {devices.map((d) => (
               <option key={d.id} value={d.id}>
@@ -49,24 +50,22 @@ export function LivePage() {
         </label>
 
         <div>
-          RTSP URI（組合結果）：<span style={{ fontFamily: 'monospace' }}>{rtsp}</span>
+          {t('pages.live.rtspUri')}: <span style={{ fontFamily: 'monospace' }}>{rtsp}</span>
         </div>
 
         <div style={{ display: 'flex', gap: 8 }}>
           <button onClick={play} disabled={!selected || status === 'Playing'}>
-            Play
+            {t('common.play')}
           </button>
           <button onClick={stop} disabled={status !== 'Playing'}>
-            Stop
+            {t('common.stop')}
           </button>
         </div>
 
         {status === 'Playing' && (
           <div>
-            <h2>Player（MediaMTX iframe）</h2>
-            <p style={{ opacity: 0.7, marginTop: 0 }}>
-              此版本不實作原生 WebRTC，先用 iframe 嵌入 MediaMTX 播放頁。
-            </p>
+            <h2>{t('pages.live.playerTitle')}</h2>
+            <p style={{ opacity: 0.7, marginTop: 0 }}>{t('pages.live.playerNote')}</p>
             <iframe
               title="MediaMTX cam1"
               src={iframeSrc}
@@ -76,9 +75,7 @@ export function LivePage() {
           </div>
         )}
 
-        <p style={{ opacity: 0.7 }}>
-          限制條款：此版本不引入任何 WebRTC library、不做多路/回放/雲端；播放器先用 MediaMTX 的頁面。
-        </p>
+        <p style={{ opacity: 0.7 }}>{t('pages.live.constraintsNote')}</p>
       </div>
     </div>
   );
