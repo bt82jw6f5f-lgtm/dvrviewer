@@ -18,6 +18,11 @@ npm test
 npm run ci
 ```
 
+## Hello World
+```bash
+npm run hello
+```
+
 ## 專案結構
 - `src/`：程式碼
 - `tests/`：測試
