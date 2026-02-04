@@ -2,28 +2,52 @@
 
 DVR 遠端監看 App（專案初始化中）。
 
-## 需求/任務流程
-- 任務看板：Notion（DVR tasks）
-- 開發交付：GitHub PR
+## 任務/交付流程
+- 任務來源：Notion（DVR tasks）
+- 交付方式：GitHub PR
+
+## 需求（目前）
+這個 repo 目前主要目標是把工程化流程（lint/typecheck/test/CI）跑通，讓後續開發 DVR 監看 App 能穩定迭代。
 
 ## 開發環境
 - Node.js 22+
 
-## 指令
+## 安裝
+
 ```bash
 npm ci
-npm run lint
-npm run typecheck
-npm test
-npm run ci
 ```
 
-## Hello World
+## 常用指令（以 package.json 為準）
+- `npm run ci` — npm run lint && npm run typecheck && npm test
+- `npm run format` — prettier -w .
+- `npm run hello` — node hello.mjs
+- `npm run lint` — eslint .
+- `npm run test` — vitest run
+- `npm run typecheck` — tsc -p tsconfig.json --noEmit
+
+### Hello World
+
 ```bash
 npm run hello
 ```
 
-## 專案結構
-- `src/`：程式碼
-- `tests/`：測試
-- `.github/workflows/`：CI
+## 專案目錄結構（目前）
+```
+.
+├─ src/            # 程式碼
+│  └─ index.ts
+├─ tests/          # 測試
+│  └─ hello.test.ts
+├─ .github/workflows/ci.yml
+├─ hello.mjs       # Hello World 範例可執行檔
+├─ package.json
+├─ tsconfig.json
+└─ README.md
+```
+
+## CI
+- PR 與 main push 會跑 GitHub Actions：lint + typecheck + test
+
+## 備註
+- 目前為 ESM（package.json: "type": "module"）
