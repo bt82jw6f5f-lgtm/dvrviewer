@@ -75,3 +75,15 @@ rtsp://{account}:{password}@{dvr_host}:{rtsp_port}/{stream}_{channel_index}
 
 - stream：main/sub（預設 sub）
 - UI 的 CH1~CH16（channel_human=1~16）會轉成 channel_index=CH-1（CH1=0…CH16=15）
+
+
+## Web UI（Stage 2：MediaMTX iframe）
+
+- Live 播放先用 iframe 嵌入：http://127.0.0.1:8889/cam1
+- 位置：`apps/web`
+- 啟動：
+
+```bash
+npm ci
+npm run dev
+```
