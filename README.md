@@ -51,3 +51,15 @@ npm run hello
 
 ## 備註
 - 目前為 ESM（package.json: "type": "module"）
+
+
+## Web UI（Stage 1 骨架）
+
+```bash
+npm ci
+npm run dev
+```
+
+- 位置：`apps/web`
+- 頁面：Login / Devices / Live / Settings
+- 限制：不含任何串流（Play 只 console.log）

@@ -9,7 +9,11 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "ci": "npm run lint && npm run typecheck && npm test",
-    "hello": "node hello.mjs"
+    "hello": "node hello.mjs",
+    "dev": "npm --workspace @dvrviewer/web run dev",
+    "dev:web": "npm --workspace @dvrviewer/web run dev",
+    "build:web": "npm --workspace @dvrviewer/web run build",
+    "preview:web": "npm --workspace @dvrviewer/web run preview"
   },
   "devDependencies": {
     "@eslint/js": "^9.19.0",
@@ -20,5 +24,8 @@
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.22.0",
     "vitest": "^2.1.9"
-  }
+  },
+  "workspaces": [
+    "apps/*"
+  ]
 }
