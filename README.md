@@ -63,3 +63,15 @@ npm run dev
 - 位置：`apps/web`
 - 頁面：Login / Devices / Live / Settings
 - 限制：不含任何串流（Play 只 console.log）
+
+
+## RTSP URI 組合規則（Stage 1）
+
+格式：
+
+```
+rtsp://{account}:{password}@{dvr_host}:{rtsp_port}/{stream}_{channel_index}
+```
+
+- stream：main/sub（預設 sub）
+- UI 的 CH1~CH16（channel_human=1~16）會轉成 channel_index=CH-1（CH1=0…CH16=15）
