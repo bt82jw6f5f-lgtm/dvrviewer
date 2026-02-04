@@ -31,15 +31,15 @@ export function LivePage() {
 
   return (
     <div>
-      <h1>{t('pages.live.title')}</h1>
+      <h1>{t('live.title')}</h1>
 
       <div style={{ display: 'grid', gap: 10, maxWidth: 860 }}>
         <div>
-          {t('common.status')}: <strong>{status === 'Idle' ? t('common.idle') : t('common.playing')}</strong>
+          {t('live.status.label')}: <strong>{status === 'Idle' ? t('live.status.idle') : t('live.status.playing')}</strong>
         </div>
 
         <label>
-          {t('common.device')}
+          {t('live.select.device.label')}
           <select value={deviceId} onChange={(e) => setDeviceId(e.target.value)}>
             {devices.map((d) => (
               <option key={d.id} value={d.id}>
@@ -50,22 +50,22 @@ export function LivePage() {
         </label>
 
         <div>
-          {t('pages.live.rtspUri')}: <span style={{ fontFamily: 'monospace' }}>{rtsp}</span>
+          RTSP URI: <span style={{ fontFamily: 'monospace' }}>{rtsp}</span>
         </div>
 
         <div style={{ display: 'flex', gap: 8 }}>
           <button onClick={play} disabled={!selected || status === 'Playing'}>
-            {t('common.play')}
+            {t('live.action.play')}
           </button>
           <button onClick={stop} disabled={status !== 'Playing'}>
-            {t('common.stop')}
+            {t('live.action.stop')}
           </button>
         </div>
 
         {status === 'Playing' && (
           <div>
-            <h2>{t('pages.live.playerTitle')}</h2>
-            <p style={{ opacity: 0.7, marginTop: 0 }}>{t('pages.live.playerNote')}</p>
+            <h2>{t('live.player.title')}</h2>
+            <p style={{ opacity: 0.7, marginTop: 0 }}>{t('live.note.embed')}</p>
             <iframe
               title="MediaMTX cam1"
               src={iframeSrc}
@@ -75,7 +75,7 @@ export function LivePage() {
           </div>
         )}
 
-        <p style={{ opacity: 0.7 }}>{t('pages.live.constraintsNote')}</p>
+        <p style={{ opacity: 0.7 }}>{t('live.note.constraints')}</p>
       </div>
     </div>
   );

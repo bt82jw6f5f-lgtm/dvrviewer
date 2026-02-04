@@ -87,3 +87,9 @@ rtsp://{account}:{password}@{dvr_host}:{rtsp_port}/{stream}_{channel_index}
 npm ci
 npm run dev
 ```
+
+
+## i18n (web)
+
+- Web UI uses i18n keys (dot-separated lowercase) with default locale `en`.
+- Source of truth: `apps/web/src/i18n/locales/en.json`.

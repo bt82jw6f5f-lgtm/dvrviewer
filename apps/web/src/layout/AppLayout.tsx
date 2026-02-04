@@ -10,7 +10,7 @@ export function AppLayout() {
   return (
     <div style={{ fontFamily: 'system-ui, sans-serif', padding: 16, maxWidth: 960, margin: '0 auto' }}>
       <header style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 16 }}>
-        <strong>{t('app.title')}</strong>
+        <strong>{t('app.name')}</strong>
         <nav style={{ display: 'flex', gap: 12 }}>
           <Link to="/devices">{t('nav.devices')}</Link>
           <Link to="/live">{t('nav.live')}</Link>

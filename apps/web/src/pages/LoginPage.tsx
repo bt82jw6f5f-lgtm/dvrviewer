@@ -19,19 +19,19 @@ export function LoginPage() {
 
   return (
     <div>
-      <h1>{t('pages.login.title')}</h1>
+      <h1>{t('auth.login.title')}</h1>
       <form onSubmit={onSubmit} style={{ display: 'grid', gap: 8, maxWidth: 360 }}>
         <label>
-          {t('common.username')}
+          {t('auth.login.username.label')}
           <input value={username} onChange={(e) => setUsername(e.target.value)} />
         </label>
         <label>
-          {t('common.password')}
+          {t('auth.login.password.label')}
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </label>
-        <button type="submit">{t('common.signIn')}</button>
+        <button type="submit">{t('auth.login.submit')}</button>
       </form>
-      <p style={{ opacity: 0.7, marginTop: 12 }}>{t('pages.login.note')}</p>
+      <p style={{ opacity: 0.7, marginTop: 12 }}>{t('auth.login.note')}</p>
     </div>
   );
 }
