@@ -9,6 +9,7 @@ export type Device = {
   password: string;
   stream: Stream; // main/sub
   channel_human: number; // 1~16
+  mediamtx_path: string; // e.g. cam1
 };
 
 const KEY = 'dvrviewer.devices';
@@ -46,6 +47,7 @@ export function defaultDevice(): Device {
     password: '123456',
     stream: 'sub',
     channel_human: 1,
+    mediamtx_path: 'cam1',
   };
 }
 
@@ -78,6 +80,7 @@ export function loadDevices(): Device[] {
         password: String(d.password ?? ''),
         stream: d.stream === 'main' ? 'main' : 'sub',
         channel_human: clampChannelHuman(Number(d.channel_human ?? 1)),
+        mediamtx_path: String(d.mediamtx_path ?? 'cam1'),
       }));
 
     return mapped.length ? mapped : [defaultDevice()];

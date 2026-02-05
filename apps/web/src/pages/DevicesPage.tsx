@@ -68,6 +68,7 @@ export function DevicesPage() {
       rtsp_port: Number(d.rtsp_port || 554) || 554,
       stream: d.stream === 'main' ? 'main' : 'sub',
       channel_human: clampChannelHuman(d.channel_human),
+      mediamtx_path: (d.mediamtx_path || 'cam1').trim() || 'cam1',
     };
 
     if (editor.mode === 'new') {
@@ -102,6 +103,7 @@ export function DevicesPage() {
                   {d.dvr_host}:{d.rtsp_port}
                 </span>
                 <span style={{ opacity: 0.7 }}>{t('device.list.stream.value', { value: d.stream })}</span>
+                <span style={{ opacity: 0.7 }}>{t('device.list.mediamtx.path.value', { value: d.mediamtx_path })}</span>
                 <span style={{ opacity: 0.7 }}>
                   {t('device.list.channel.hint', { human: d.channel_human, index: d.channel_human - 1 })}
                 </span>
@@ -166,6 +168,11 @@ export function DevicesPage() {
                   </option>
                 ))}
               </select>
+            </label>
+
+            <label>
+              {t('device.form.mediamtx.path.label')}
+              <input value={draft.mediamtx_path} onChange={(e) => updateDraft({ mediamtx_path: e.target.value })} />
             </label>
 
             <div style={{ opacity: 0.7, fontFamily: 'monospace', fontSize: 12 }}>

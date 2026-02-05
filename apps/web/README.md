@@ -34,11 +34,32 @@ rtsp://{account}:{password}@{dvr_host}:{rtsp_port}/{stream}_{channel_index}
   - http://127.0.0.1:8889/cam1
 
 ### Live 頁行為
-- Play：顯示 iframe，src 固定為 `http://127.0.0.1:8889/cam1`
+- Play：顯示 iframe，src 由 Stage 2.1 規則組合（base url + path）
 - Stop：隱藏 iframe / 清空 src
 - UI 顯示狀態：Idle / Playing
 
 > 注意：此階段「不是」把 RTSP 真正播放在頁面中，而是先用 MediaMTX 的播放頁做最小可行。
+
+## Stage 2.1：MediaMTX URL 可配置 + Device 對應播放 Path
+
+### Environment
+- `VITE_MEDIAMTX_BASE_URL`（預設 `http://127.0.0.1:8889`）
+
+範例（在 repo 根目錄建立 `.env.local`）：
+
+```bash
+VITE_MEDIAMTX_BASE_URL=http://127.0.0.1:8889
+```
+
+### Device 欄位
+- `mediamtx_path`（預設 `cam1`）
+- 範例：`cam1` / `cam2`
+
+Live 播放 embed URL 組合：
+
+```
+${VITE_MEDIAMTX_BASE_URL}/${device.mediamtx_path}
+```
 
 ## MediaMTX（Docker）快速啟動範例
 
@@ -75,7 +96,10 @@ docker run --rm -it --name mediamtx --network host \
 （實際端點與流程請以 MediaMTX 官方文件為準；下一階段再實作。）
 
 
-## i18n rule
+## i18n
 
 - UI text must not be hardcoded (no English/Chinese literals in components).
-- Use t(key) with en-US dictionary under `src/i18n/en-US.ts`.
+- Default locale: `en`
+- Dictionary (source of truth): `src/i18n/locales/en.json`
+- Usage: `const t = useT(); t('some.key')`
+- Add a new locale: add `src/i18n/locales/<locale>.json` and wire it in `src/i18n/index.ts`.
