@@ -1,18 +1,15 @@
 {
   "app.name": "dvrviewer",
-
   "nav.devices": "Devices",
   "nav.live": "Live",
   "nav.settings": "Settings",
   "nav.login": "Login",
   "nav.logout": "Logout",
-
   "auth.login.title": "Login",
   "auth.login.username.label": "Username",
   "auth.login.password.label": "Password",
   "auth.login.submit": "Sign in",
   "auth.login.note": "MVP: UI flow only, no real authentication yet.",
-
   "device.list.title": "Devices",
   "device.list.add": "Add",
   "device.list.edit": "Edit",
@@ -21,7 +18,6 @@
   "device.list.delete.confirm": "Delete this device?",
   "device.list.stream.value": "stream={value}",
   "device.list.channel.hint": "CH{human} → idx {index}",
-
   "device.form.title.add": "Add device",
   "device.form.title.edit": "Edit device",
   "device.form.name.label": "Name",
@@ -37,7 +33,6 @@
   "device.form.preview.label": "Preview",
   "device.form.save": "Save",
   "device.form.cancel": "Cancel",
-
   "live.title": "Live",
   "live.select.device.label": "Device",
   "live.action.play": "Play",
@@ -48,18 +43,18 @@
   "live.player.title": "Player (MediaMTX iframe)",
   "live.note.embed": "MVP: WebRTC via local MediaMTX.",
   "live.note.constraints": "Constraints: iframe only, no native WebRTC library, no multi-view, no playback, no cloud.",
-
   "settings.title": "Settings",
   "settings.empty": "(empty for now)",
-
   "common.ok": "OK",
   "common.cancel": "Cancel",
   "common.close": "Close",
   "common.save": "Save",
   "common.preview": "Preview",
-
   "validation.device.name.required": "Name is required.",
   "validation.device.host.required": "Host is required.",
-
-  "error.unknown": "Something went wrong."
+  "error.unknown": "Something went wrong.",
+  "device.list.mediamtx.path.value": "path={value}",
+  "device.form.mediamtx.path.label": "MediaMTX path",
+  "live.embed.url.label": "Embed URL",
+  "live.rtsp.uri.label": "RTSP URI"
 }

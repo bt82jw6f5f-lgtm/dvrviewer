@@ -93,3 +93,9 @@ npm run dev
 
 - Web UI uses i18n keys (dot-separated lowercase) with default locale `en`.
 - Source of truth: `apps/web/src/i18n/locales/en.json`.
+
+## Stage 2.1（MediaMTX URL 可配置）
+
+- env：`VITE_MEDIAMTX_BASE_URL`（預設 http://127.0.0.1:8889）
+- device：`mediamtx_path`（預設 cam1；可用 cam2）
+- Live embedUrl：`<baseUrl>/<path>`

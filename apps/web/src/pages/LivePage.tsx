@@ -4,7 +4,17 @@ import { useT } from '../i18n/I18nProvider';
 
 type PlayerStatus = 'Idle' | 'Playing';
 
-const MEDIAMTX_CAM1_URL = 'http://127.0.0.1:8889/cam1';
+function normalizeBaseUrl(raw: string): string {
+  const s = (raw || '').trim();
+  if (!s) return 'http://127.0.0.1:8889';
+  return s.replace(/\/+$/, '');
+}
+
+function normalizePath(raw: string): string {
+  const s = (raw || '').trim();
+  if (!s) return 'cam1';
+  return s.replace(/^\/+/, '');
+}
 
 export function LivePage() {
   const t = useT();
@@ -17,8 +27,12 @@ export function LivePage() {
   const selected = devices.find((d) => d.id === deviceId) ?? devices[0];
   const rtsp = selected ? buildRtspUri(selected) : '';
 
+  const baseUrl = normalizeBaseUrl(import.meta.env.VITE_MEDIAMTX_BASE_URL);
+  const path = normalizePath(selected?.mediamtx_path);
+  const embedUrl = `${baseUrl}/${path}`;
+
   function play() {
-    setIframeSrc(MEDIAMTX_CAM1_URL);
+    setIframeSrc(embedUrl);
     setStatus('Playing');
     console.log(`PLAY ${rtsp}`);
   }
@@ -50,7 +64,11 @@ export function LivePage() {
         </label>
 
         <div>
-          RTSP URI: <span style={{ fontFamily: 'monospace' }}>{rtsp}</span>
+          {t('live.rtsp.uri.label')}: <span style={{ fontFamily: 'monospace' }}>{rtsp}</span>
+        </div>
+
+        <div>
+          {t('live.embed.url.label')}: <span style={{ fontFamily: 'monospace' }}>{embedUrl}</span>
         </div>
 
         <div style={{ display: 'flex', gap: 8 }}>
@@ -67,7 +85,7 @@ export function LivePage() {
             <h2>{t('live.player.title')}</h2>
             <p style={{ opacity: 0.7, marginTop: 0 }}>{t('live.note.embed')}</p>
             <iframe
-              title="MediaMTX cam1"
+              title="MediaMTX"
               src={iframeSrc}
               style={{ width: '100%', height: 520, border: '1px solid #ccc', borderRadius: 8 }}
               allow="autoplay; fullscreen; microphone; camera"
